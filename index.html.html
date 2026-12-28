@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grammar Revision - Units 1 to 4 &amp; Worksheet | Mr Tamer Afifi</title>
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM & VARIABLES (100% OFFLINE - NO EXTERNAL CDN)
+       ============================================================ */
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --primary-soft: #eff6ff;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --correct: #16a34a;
+      --correct-bg: #dcfce7;
+      --correct-border: #86efac;
+      --wrong: #dc2626;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #fca5a5;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ============================================================
+       HEADER & BRANDING
+       ============================================================ */
+    .app-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      color: #ffffff;
+      padding: 20px 16px 18px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.18);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .title-block h1 {
+      font-size: clamp(1.25rem, 3.2vw, 1.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .title-block p {
+      font-size: 0.92rem;
+      color: #dbeafe;
+      font-weight: 500;
+    }
+
+    .teacher-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 8px 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .teacher-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fde68a;
+    }
+
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--whatsapp);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .contact-pill:hover,
+    .contact-pill:active {
+      background: var(--whatsapp-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ============================================================
+       STICKY SCORE & PROGRESS BAR
+       ============================================================ */
+    .score-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .score-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .score-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .stat-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .stat-chip.good {
+      background: var(--correct-bg);
+      color: var(--correct);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary-light), var(--correct));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* ============================================================
+       MAIN CONTAINER & TABS
+       ============================================================ */
+    .container {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 14px 40px;
+      flex: 1;
+    }
+
+    .tabs-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1.5px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+    }
+
+    .tab-count {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .section-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       SECTION HEADER & CONTROLS
+       ============================================================ */
+    .section-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-title h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .section-title p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-show {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    .btn-reset {
+      background: #fef2f2;
+      color: var(--wrong);
+      border: 1px solid #fecaca;
+    }
+
+    .btn-check {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* ============================================================
+       QUESTION CARDS (MCQ)
+       ============================================================ */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease;
+    }
+
+    .q-card.is-correct {
+      border-color: var(--correct-border);
+    }
+
+    .q-card.is-wrong {
+      border-color: var(--wrong-border);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .q-num {
+      flex: 0 0 auto;
+      min-width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      direction: ltr;
+    }
+
+    @media (max-width: 520px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary-light);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct);
+      color: #14532d;
+      font-weight: 800;
+    }
+
+    .opt-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong);
+      color: #7f1d1d;
+    }
+
+    .opt-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.07);
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct .opt-label {
+      background: var(--correct);
+      color: #fff;
+    }
+
+    .opt-btn.wrong .opt-label {
+      background: var(--wrong);
+      color: #fff;
+    }
+
+    .dual-part-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 12px 0 8px;
+      direction: ltr;
+    }
+
+    /* ============================================================
+       ARABIC EXPLANATION BOX (RTL)
+       ============================================================ */
+    .explanation-box {
+      display: none;
+      margin-top: 14px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-right: 4px solid var(--correct);
+      border-radius: 10px;
+      padding: 12px 14px;
+      direction: rtl;
+      text-align: right;
+      font-size: 0.94rem;
+      color: #14532d;
+      line-height: 1.7;
+    }
+
+    .explanation-box.show {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .explanation-box.wrong-tone {
+      background: #fff7ed;
+      border-color: #fed7aa;
+      border-right-color: var(--accent-dark);
+      color: #7c2d12;
+    }
+
+    .exp-label {
+      font-weight: 800;
+      display: inline-block;
+      margin-left: 6px;
+    }
+
+    /* ============================================================
+       WORKSHEET: FILL IN THE BLANKS, MATCHING, READING
+       ============================================================ */
+    .sub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sub-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+      direction: ltr;
+    }
+
+    .word-bank {
+      background: #fefce8;
+      border: 1.5px dashed #eab308;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #713f12;
+      direction: ltr;
+      text-align: center;
+    }
+
+    .blank-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .blank-row:last-child {
+      border-bottom: none;
+    }
+
+    .blank-sentence {
+      direction: ltr;
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .blank-select {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .blank-select.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct);
+      color: #14532d;
+    }
+
+    .blank-select.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong);
+      color: #7f1d1d;
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .match-row {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .match-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      direction: ltr;
+    }
+
+    .match-word {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    /* Reading Passage */
+    .reading-card {
+      background: linear-gradient(180deg, #fffdf5 0%, #ffffff 100%);
+      border: 1.5px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 20px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .reading-card h4 {
+      font-size: 1.2rem;
+      color: #92400e;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .reading-card p {
+      font-size: 1.02rem;
+      line-height: 1.85;
+      color: #1e293b;
+      margin-bottom: 14px;
+    }
+
+    .vocab-hl {
+      background: #fef08a;
+      color: #713f12;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .grammar-hl {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .translation-box {
+      display: none;
+      margin-top: 14px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-right: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      direction: rtl;
+      text-align: right;
+      font-size: 0.96rem;
+      line-height: 1.85;
+      color: #1e293b;
+    }
+
+    .translation-box.show {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .emoji-badge {
+      font-size: 1.25rem;
+      margin-left: 6px;
+      display: inline-block;
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      70% { transform: scale(1.25); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .vocab-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vocab-en {
+      direction: ltr;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .vocab-ar {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       FOOTER BRANDING
+       ============================================================ */
+    .app-footer {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 22px 16px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-brand {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fde68a;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .footer-note {
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="title-block">
+        <h1>Grammar Revision - Units 1 to 4 &amp; Worksheet</h1>
+        <p>Interactive Grammar &amp; Vocabulary Practice with Arabic Explanations</p>
+      </div>
+      <div class="teacher-badge">
+        <span class="teacher-name">Mr Tamer Afifi | 01125500522</span>
+        <a class="contact-pill" href="https://wa.me/201125500522" target="_blank" rel="noopener">
+          <span>WhatsApp</span>
+        </a>
+        <a class="contact-pill" style="background:#d97706" href="tel:01125500522">
+          <span>Call</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= STICKY SCORE & PROGRESS ================= -->
+  <div class="score-sticky">
+    <div class="score-inner">
+      <div class="score-stats">
+        <div class="stat-group">
+          <span class="stat-chip">Answered: <span id="answeredCount">0</span> / <span id="totalQuestions">0</span></span>
+          <span class="stat-chip good">Score: <span id="scoreCount">0</span></span>
+        </div>
+        <div class="stat-group">
+          <button class="action-btn btn-reset" onclick="resetAllQuizzes()" style="padding:5px 11px;font-size:0.78rem;">Reset All</button>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="container">
+    <!-- Tabs Navigation -->
+    <nav class="tabs-nav" aria-label="Revision Sections">
+      <button class="tab-btn active" data-tab="unit1">Unit 1: Big Changes <span class="tab-count">9</span></button>
+      <button class="tab-btn" data-tab="unit2">Unit 2: Careers <span class="tab-count">12</span></button>
+      <button class="tab-btn" data-tab="unit3">Unit 3: What Will Be <span class="tab-count">11</span></button>
+      <button class="tab-btn" data-tab="unit4">Unit 4: Advertisement <span class="tab-count">6</span></button>
+      <button class="tab-btn" data-tab="worksheet">Worksheet <span class="tab-count">3 Parts</span></button>
+    </nav>
+
+    <!-- Dynamic Section Panels -->
+    <section id="unit1" class="section-panel active"></section>
+    <section id="unit2" class="section-panel"></section>
+    <section id="unit3" class="section-panel"></section>
+    <section id="unit4" class="section-panel"></section>
+    <section id="worksheet" class="section-panel"></section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">Grammar Revision - Units 1 to 4 &amp; Worksheet | Mr Tamer Afifi</div>
+      <div class="footer-actions">
+        <a class="contact-pill" href="https://wa.me/201125500522" target="_blank" rel="noopener">WhatsApp: 01125500522</a>
+        <a class="contact-pill" style="background:#d97706" href="tel:01125500522">Call: 01125500522</a>
+      </div>
+      <div class="footer-note">Designed for mobile, tablet &amp; desktop — Works completely offline</div>
+    </div>
+  </footer>
+
+  <!-- ================= APPLICATION DATA & LOGIC ================= -->
+  <script>
+    const quizData = {
+      unit1: {
+        title: "Unit 1 - Big Changes",
+        subtitle: "Choose the correct form in brackets (9 Questions)",
+        questions: [
+          {
+            q: "Ali ________ early every morning.",
+            options: ["wake up", "woke up", "woken up", "wakes up"],
+            correct: 3,
+            exp: "المضارع البسيط (Present Simple) مع الفاعل المفرد الغائب (Ali) نضيف للفعل s لأن كلمة every morning تدل على عادة متكررة."
+          },
+          {
+            q: "They ________ football every week.",
+            options: ["play", "plays", "playing", "played"],
+            correct: 0,
+            exp: "المضارع البسيط مع الضمير الجمع (They) يأتي الفعل في المصدر بدون إضافة s."
+          },
+          {
+            q: "He doesn't ________ his teeth.",
+            options: ["brush", "brushes", "brushed", "brushing"],
+            correct: 0,
+            exp: "بعد النفي (doesn't) يأتي الفعل دائماً في المصدر (infinitive) بدون أي إضافات."
+          },
+          {
+            q: "It is ________ right now.",
+            options: ["rain", "rains", "rained", "raining"],
+            correct: 3,
+            exp: "المضارع المستمر (Present Continuous) يتكون من (am/is/are + v-ing) لوجود كلمة right now الدالة على حدث يقع الآن."
+          },
+          {
+            q: "I was ________ English when I lived in London.",
+            options: ["learn", "learns", "learned", "learning"],
+            correct: 3,
+            exp: "الماضي المستمر (Past Continuous) يتكون من (was/were + v-ing)."
+          },
+          {
+            q: "She ________ her house yesterday.",
+            options: ["clean", "cleans", "cleaned", "cleaning"],
+            correct: 2,
+            exp: "الماضي البسيط (Past Simple) لوجود كلمة yesterday، ونضيف ed للفعل المنتظم clean."
+          },
+          {
+            q: "We ________ a nice movie last night.",
+            options: ["see", "saw", "sees", "seeing"],
+            correct: 1,
+            exp: "الماضي البسيط لوجود last night، والتصريف الثاني للفعل الشاذ see هو saw."
+          },
+          {
+            q: "They have ________ tennis three times.",
+            options: ["play", "played", "plays", "playing"],
+            correct: 1,
+            exp: "المضارع التام (Present Perfect) يتكون من (have/has + التصريف الثالث p.p) للتعبير عن عدد مرات حدوث الفعل."
+          },
+          {
+            q: "He has ________ for one hour.",
+            options: ["study", "studies", "studied", "studying"],
+            correct: 2,
+            exp: "المضارع التام يتكون من (has + p.p)، والتصريف الثالث من study هو studied."
+          }
+        ]
+      },
+      unit2: {
+        title: "Unit 2 - Careers",
+        subtitle: "Choose the correct form in brackets (12 Questions)",
+        questions: [
+          {
+            q: "Ahmed has ________ three burgers.",
+            options: ["eat", "eats", "ate", "eaten"],
+            correct: 3,
+            exp: "المضارع التام (has + p.p)، والتصريف الثالث من eat هو eaten."
+          },
+          {
+            q: "They have been ________ football since morning.",
+            options: ["play", "plays", "playing", "played"],
+            correct: 2,
+            exp: "المضارع التام المستمر (Present Perfect Continuous) يتكون من (have/has + been + v-ing) مع since."
+          },
+          {
+            q: "I have ________ to Dubai three times.",
+            options: ["travel", "travels", "traveled", "traveling"],
+            correct: 2,
+            exp: "المضارع التام (have + p.p) مع ذكر عدد المرات (three times)."
+          },
+          {
+            q: "How ________ have you been working there?",
+            options: ["long", "many", "much", "often"],
+            correct: 0,
+            exp: "للسؤال عن المدة الزمنية في المضارع التام المستمر نستخدم (How long)."
+          },
+          {
+            q: "________ lessons has she explained?",
+            options: ["How long", "How much", "How many", "How often"],
+            correct: 2,
+            exp: "كلمة lessons اسم معدود جمع، لذا نسأل عن العدد باستخدام (How many)."
+          },
+          {
+            q: "He is good at ________ cars.",
+            options: ["repair", "repairs", "repaired", "repairing"],
+            correct: 3,
+            exp: "بعد حرف الجر (at) يأتي الفعل مضافاً إليه (ing)."
+          },
+          {
+            q: "She is interested in ________ Pasta.",
+            options: ["cook", "cooks", "cooked", "cooking"],
+            correct: 3,
+            exp: "بعد حرف الجر (in) يأتي الفعل مضافاً إليه (ing)."
+          },
+          {
+            q: "He is interested ________ reading novels.",
+            options: ["at", "in", "on", "of"],
+            correct: 1,
+            exp: "الصفة (interested) تأخذ حرف الجر (in) بمعنى مهتم بـ."
+          },
+          {
+            q: "He is good ________ speaking English.",
+            options: ["at", "in", "on", "of"],
+            correct: 0,
+            exp: "الصفة (good) تأخذ حرف الجر (at) بمعنى جيد في."
+          },
+          {
+            q: "This is the shirt ________ I bought yesterday.",
+            options: ["who", "which", "where", "when"],
+            correct: 1,
+            exp: "القميص (shirt) غير عاقل، لذا نستخدم ضمير الوصل (which)."
+          },
+          {
+            q: "This is the boy ________ had an accident.",
+            options: ["who", "which", "where", "when"],
+            correct: 0,
+            exp: "الولد (boy) عاقل، لذا نستخدم ضمير الوصل (who)."
+          },
+          {
+            q: "It ________ while they ________.",
+            dual: true,
+            parts: [
+              { label: "Part A (It ________):", options: ["rains", "raining", "was raining", "were raining"], correct: 2 },
+              { label: "Part B (they ________):", options: ["play", "playing", "was playing", "were playing"], correct: 3 }
+            ],
+            exp: "مع (while) يأتي الحدثان في الماضي المستمر (was/were + v-ing) إذا كانا مستمرين معاً: It مفرد يأخذ was raining، و they جمع يأخذ were playing."
+          }
+        ]
+      },
+      unit3: {
+        title: "Unit 3 - What Will Be, Will Be",
+        subtitle: "Choose the correct form in brackets (11 Questions)",
+        questions: [
+          {
+            q: "They will ________ tomorrow.",
+            options: ["arrive", "arrives", "arrived", "arriving"],
+            correct: 0,
+            exp: "بعد (will) يأتي الفعل دائماً في المصدر بدون إضافات."
+          },
+          {
+            q: "________ he travel to Dubai tomorrow?",
+            options: ["Will", "Do", "Does", "Did"],
+            correct: 0,
+            exp: "لوجود كلمة tomorrow الدالة على المستقبل البسيط، نبدأ السؤال بـ (Will)."
+          },
+          {
+            q: "My brother is going to ________ next month.",
+            options: ["marry", "marries", "married", "marrying"],
+            correct: 0,
+            exp: "بعد (am/is/are going to) يأتي الفعل في المصدر."
+          },
+          {
+            q: "Probably, I ________ visit my friend next Friday.",
+            options: ["am", "will", "going to", "am going to"],
+            correct: 1,
+            exp: "مع كلمة (Probably) الدالة على الاحتمال نستخدم (will) للتنبؤ بدون دليل."
+          },
+          {
+            q: "At this time tomorrow, he will be ________ along the road.",
+            options: ["walk", "walks", "walked", "walking"],
+            correct: 3,
+            exp: "المستقبل المستمر (Future Continuous) يتكون من (will be + v-ing) مع (At this time tomorrow)."
+          },
+          {
+            q: "She ________ her room at the moment.",
+            options: ["clean", "cleans", "cleaned", "is cleaning"],
+            correct: 3,
+            exp: "كلمة (at the moment) تدل على المضارع المستمر (is + v-ing)."
+          },
+          {
+            q: "When ________ they watching the movie?",
+            options: ["do", "does", "is", "are"],
+            correct: 3,
+            exp: "الفعل مضاف إليه ing والفاعل جمع (they)، لذا نستخدم الفعل المساعد (are)."
+          },
+          {
+            q: "Will they go shopping next Monday? Yes, they ________.",
+            options: ["will", "are", "do", "won't"],
+            correct: 0,
+            exp: "السؤال بدأ بـ Will والإجابة مثبتة (Yes)، فتكون الإجابة (Yes, they will)."
+          },
+          {
+            q: "I ________ attend the meeting tomorrow.",
+            options: ["don't", "won't", "didn't", "haven't"],
+            correct: 1,
+            exp: "لوجود كلمة tomorrow الدالة على المستقبل نستخدم النفي (won't)."
+          },
+          {
+            q: "The school will close soon, ________?",
+            options: ["will it", "it won't", "it will", "won't it"],
+            correct: 3,
+            exp: "السؤال المذيل (Question Tag): الجملة مثبتة (will)، لذا يكون السؤال المذيل منفياً (won't it)."
+          },
+          {
+            q: "She doesn't live here, ________?",
+            options: ["is she", "doesn't she", "didn't she", "does she"],
+            correct: 3,
+            exp: "السؤال المذيل: الجملة منفية (doesn't)، لذا يكون السؤال المذيل مثبتاً (does she)."
+          }
+        ]
+      },
+      unit4: {
+        title: "Unit 4 - The Art of Advertisement",
+        subtitle: "Choose the correct form in brackets (6 Questions)",
+        questions: [
+          {
+            q: "Cotton is ________ in Egypt.",
+            options: ["grow", "grows", "growing", "grown"],
+            correct: 3,
+            exp: "مبني للمجهول في المضارع البسيط (am/is/are + p.p)، والتصريف الثالث من grow هو grown."
+          },
+          {
+            q: "The cake was ________ by children.",
+            options: ["eat", "eaten", "ate", "eating"],
+            correct: 1,
+            exp: "مبني للمجهول في الماضي البسيط (was/were + p.p)، والتصريف الثالث من eat هو eaten."
+          },
+          {
+            q: "Football has been ________ all over the world.",
+            options: ["play", "plays", "played", "playing"],
+            correct: 2,
+            exp: "مبني للمجهول في المضارع التام (has/have been + p.p)، والتصريف الثالث من play هو played."
+          },
+          {
+            q: "The food will ________ by my mother.",
+            options: ["cook", "cooked", "be cooked", "been cooking"],
+            correct: 2,
+            exp: "مبني للمجهول في المستقبل البسيط يتكون من (will be + p.p)."
+          },
+          {
+            q: "I'm ________ than my sister.",
+            options: ["tall", "taller", "tallest", "as tall"],
+            correct: 1,
+            exp: "مقارنة بين اثنين لوجود (than)، نضيف (er) للصفة القصيرة."
+          },
+          {
+            q: "Ali is the ________ boy in his class.",
+            options: ["old", "older", "as old", "oldest"],
+            correct: 3,
+            exp: "تفضيل (Superlative) لوجود (the)، نضيف (est) للصفة القصيرة."
+          }
+        ]
+      }
+    };
+
+    const worksheetData = {
+      fillA: {
+        title: "Part 1A: Fill in the Blanks",
+        bank: "jobs  -  experience  -  motivation  -  qualities",
+        options: ["jobs", "experience", "motivation", "qualities"],
+        items: [
+          { before: "1. Khaled has different", after: ". He is organized, reliable and hardworking.", answer: "qualities", exp: "qualities (الصفات الشخصية): لأنه منظم وموثوق ومجتهد." },
+          { before: "2. Teaching, nursing & accounting are examples of", after: ".", answer: "jobs", exp: "jobs (الوظائف): التدريس والتمريض والمحاسبة أمثلة على الوظائف." },
+          { before: "3. He has a real", after: "to work. He wants to buy a car.", answer: "motivation", exp: "motivation (دافع / حافز): لديه دافع حقيقي للعمل لأنه يريد شراء سيارة." }
+        ]
+      },
+      fillB: {
+        title: "Part 1B: Fill in the Blanks",
+        bank: "traffic  -  economy  -  global warming  -  disease",
+        options: ["traffic", "economy", "global warming", "disease"],
+        items: [
+          { before: "1. Hotter summers are an effect of", after: ".", answer: "global warming", exp: "global warming (الاحتباس الحراري): الصيف الأشد حرارة هو أثر للاحتباس الحراري." },
+          { before: "2. Corona virus is a", after: "that started in China.", answer: "disease", exp: "disease (مرض): فيروس كورونا هو مرض بدأ في الصين." },
+          { before: "3.", after: "in Riyadh is a big problem because there are so many cars.", answer: "traffic", exp: "Traffic (المرور): المرور في الرياض مشكلة كبيرة لكثرة السيارات." }
+        ]
+      },
+      matchA: {
+        title: "Part 2A: Matching Words with Meanings",
+        choices: ["flexibility", "work - job", "social", "honesty"],
+        items: [
+          { word: "1. career", answer: "work - job", exp: "career = work - job (مهنة / عمل)." },
+          { word: "2. integrity", answer: "honesty", exp: "integrity = honesty (النزاهة / الأمانة)." },
+          { word: "3. adaptability", answer: "flexibility", exp: "adaptability = flexibility (التكيف / المرونة)." },
+          { word: "4. interpersonal", answer: "social", exp: "interpersonal = social (متعلق بالعلاقات الاجتماعية)." }
+        ]
+      },
+      matchB: {
+        title: "Part 2B: Matching Words with Meanings",
+        choices: ["set up - start", "active & strong", "center", "Changing completely"],
+        items: [
+          { word: "1. hub", answer: "center", exp: "hub = center (مركز / محور)." },
+          { word: "2. establish", answer: "set up - start", exp: "establish = set up - start (يؤسس / ينشئ)." },
+          { word: "3. transforming", answer: "Changing completely", exp: "transforming = Changing completely (يتغير بالكامل / يتحول)." },
+          { word: "4. vibrant", answer: "active & strong", exp: "vibrant = active & strong (نشيط وقوي / نابض بالحياة)." }
+        ]
+      }
+    };
+
+    const letters = ["a", "b", "c", "d"];
+    const answeredState = {}; // key -> boolean (correct)
+
+    // Unique encouraging emojis & motivational Arabic phrases
+    const rewardPool = [
+      { emoji: "🎉", msg: "ممتاز يا بطل!" },
+      { emoji: "🌟", msg: "إجابة نجم!" },
+      { emoji: "🏆", msg: "أداء رائع!" },
+      { emoji: "🚀", msg: "انطلاقة قوية!" },
+      { emoji: "👏", msg: "أحسنت جداً!" },
+      { emoji: "💪", msg: "برافو عليك!" },
+      { emoji: "🔥", msg: "مستوى مشتعل!" },
+      { emoji: "✨", msg: "إجابة لامعة!" },
+      { emoji: "💎", msg: "مذهل كالماس!" },
+      { emoji: "🥇", msg: "المركز الأول!" },
+      { emoji: "🤩", msg: "عمل خارق!" },
+      { emoji: "🎯", msg: "في الهدف تماماً!" },
+      { emoji: "🧠", msg: "ذكاء عالي!" },
+      { emoji: "🎊", msg: "مبروك إجابة صحيحة!" },
+      { emoji: "⭐", msg: "نجمة تستحقها!" },
+      { emoji: "🏅", msg: "ميدالية ذهبية!" },
+      { emoji: "🎈", msg: "رائع ومبدع!" },
+      { emoji: "🌈", msg: "إجابة جميلة!" },
+      { emoji: "👑", msg: "ملك الإنجليزية!" },
+      { emoji: "⚡", msg: "سرعة ودقة!" },
+      { emoji: "💯", msg: "درجة كاملة!" },
+      { emoji: "🥳", msg: "فخور بك جداً!" },
+      { emoji: "🎓", msg: "عقل متفوق!" },
+      { emoji: "🌻", msg: "مجهود مثمر!" },
+      { emoji: "🦁", msg: "شجاع وواثق!" },
+      { emoji: "🦅", msg: "تحلق عالياً!" },
+      { emoji: "🍀", msg: "حظ وذكاء!" },
+      { emoji: "🎀", msg: "إجابة أنيقة!" },
+      { emoji: "💫", msg: "تألق مستمر!" },
+      { emoji: "🛡️", msg: "لا تُهزم!" },
+      { emoji: "🎸", msg: "إيقاع ممتاز!" },
+      { emoji: "🌞", msg: "مشرق دائماً!" },
+      { emoji: "🦋", msg: "تقدم جميل!" },
+      { emoji: "🎁", msg: "هدية لك: صح!" },
+      { emoji: "🧩", msg: "حللت اللغز!" },
+      { emoji: "📣", msg: "تحية كبيرة لك!" },
+      { emoji: "🌠", msg: "أمنية متحققة!" },
+      { emoji: "🪄", msg: "سحر الفهم!" },
+      { emoji: "🥇", msg: "بطل المنهج!" },
+      { emoji: "🔝", msg: "في القمة!" }
+    ];
+    let rewardIndex = 0;
+    function getNextReward() {
+      const reward = rewardPool[rewardIndex % rewardPool.length];
+      rewardIndex++;
+      return reward;
+    }
+
+    function getTotalQuestionsCount() {
+      let total = 0;
+      Object.values(quizData).forEach(unit => {
+        unit.questions.forEach(q => {
+          total += q.dual ? 2 : 1;
+        });
+      });
+      return total;
+    }
+
+    function updateScoreUI() {
+      const keys = Object.keys(answeredState);
+      const correctCount = keys.filter(k => answeredState[k]).length;
+      const total = getTotalQuestionsCount();
+      document.getElementById("answeredCount").textContent = keys.length;
+      document.getElementById("totalQuestions").textContent = total;
+      document.getElementById("scoreCount").textContent = correctCount;
+      const pct = total > 0 ? Math.round((keys.length / total) * 100) : 0;
+      document.getElementById("progressBar").style.width = pct + "%";
+    }
+
+    /* Render MCQ Sections (Units 1 to 4) */
+    function renderUnit(unitKey) {
+      const unit = quizData[unitKey];
+      const container = document.getElementById(unitKey);
+      let html = `
+        <div class="section-bar">
+          <div class="section-title">
+            <h2>${unit.title}</h2>
+            <p>${unit.subtitle}</p>
+          </div>
+          <div class="btn-group">
+            <button class="action-btn btn-show" onclick="showUnitAnswers('${unitKey}')">Show All Answers</button>
+            <button class="action-btn btn-reset" onclick="resetUnit('${unitKey}')">Reset Quiz</button>
+          </div>
+        </div>
+      `;
+
+      unit.questions.forEach((item, idx) => {
+        if (!item.dual) {
+          const optsHtml = item.options.map((opt, oIdx) => `
+            <button class="opt-btn" data-unit="${unitKey}" data-q="${idx}" data-opt="${oIdx}" onclick="selectMCQ('${unitKey}', ${idx}, ${oIdx})">
+              <span class="opt-label">${letters[oIdx]}</span>
+              <span>${opt}</span>
+            </button>
+          `).join("");
+
+          html += `
+            <div class="q-card" id="card-${unitKey}-${idx}">
+              <div class="q-header">
+                <div class="q-num">${idx + 1}</div>
+                <div class="q-text">${item.q}</div>
+              </div>
+              <div class="options-grid">${optsHtml}</div>
+              <div class="explanation-box" id="exp-${unitKey}-${idx}">
+                <span class="exp-label">الشرح:</span> ${item.exp}
+              </div>
+            </div>
+          `;
+        } else {
+          const partsHtml = item.parts.map((part, pIdx) => `
+            <div class="dual-part-title">${part.label}</div>
+            <div class="options-grid">
+              ${part.options.map((opt, oIdx) => `
+                <button class="opt-btn" data-unit="${unitKey}" data-q="${idx}" data-part="${pIdx}" data-opt="${oIdx}" onclick="selectDualMCQ('${unitKey}', ${idx}, ${pIdx}, ${oIdx})">
+                  <span class="opt-label">${letters[oIdx]}</span>
+                  <span>${opt}</span>
+                </button>
+              `).join("")}
+            </div>
+          `).join("");
+
+          html += `
+            <div class="q-card" id="card-${unitKey}-${idx}">
+              <div class="q-header">
+                <div class="q-num">${idx + 1}</div>
+                <div class="q-text">${item.q}</div>
+              </div>
+              ${partsHtml}
+              <div class="explanation-box" id="exp-${unitKey}-${idx}">
+                <span class="exp-label">الشرح:</span> ${item.exp}
+              </div>
+            </div>
+          `;
+        }
+      });
+
+      container.innerHTML = html;
+    }
+
+    function selectMCQ(unitKey, qIdx, optIdx) {
+      const q = quizData[unitKey].questions[qIdx];
+      const stateKey = `${unitKey}-${qIdx}`;
+      if (stateKey in answeredState) return;
+
+      const card = document.getElementById(`card-${unitKey}-${qIdx}`);
+      const buttons = card.querySelectorAll(".opt-btn");
+      const expBox = document.getElementById(`exp-${unitKey}-${qIdx}`);
+
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.correct) btn.classList.add("correct");
+      });
+
+      const isCorrect = optIdx === q.correct;
+      answeredState[stateKey] = isCorrect;
+
+      if (isCorrect) {
+        const reward = getNextReward();
+        card.classList.add("is-correct");
+        expBox.classList.remove("wrong-tone");
+        expBox.innerHTML = `<span class="emoji-badge">${reward.emoji}</span><span class="exp-label">${reward.msg}</span> ${q.exp}`;
+      } else {
+        buttons[optIdx].classList.add("wrong");
+        card.classList.add("is-wrong");
+        expBox.classList.add("wrong-tone");
+        expBox.innerHTML = `<span class="exp-label">إجابة غير صحيحة — الصحيح (${letters[q.correct]}) ${q.options[q.correct]}:</span> ${q.exp}`;
+      }
+
+      expBox.classList.add("show");
+      updateScoreUI();
+    }
+
+    function selectDualMCQ(unitKey, qIdx, partIdx, optIdx) {
+      const q = quizData[unitKey].questions[qIdx];
+      const part = q.parts[partIdx];
+      const stateKey = `${unitKey}-${qIdx}-${partIdx}`;
+      if (stateKey in answeredState) return;
+
+      const card = document.getElementById(`card-${unitKey}-${qIdx}`);
+      const partBtns = card.querySelectorAll(`.opt-btn[data-part="${partIdx}"]`);
+      const expBox = document.getElementById(`exp-${unitKey}-${qIdx}`);
+
+      partBtns.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === part.correct) btn.classList.add("correct");
+      });
+
+      const isCorrect = optIdx === part.correct;
+      answeredState[stateKey] = isCorrect;
+      if (!isCorrect) partBtns[optIdx].classList.add("wrong");
+
+      if (`${unitKey}-${qIdx}-0` in answeredState && `${unitKey}-${qIdx}-1` in answeredState) {
+        const bothOk = answeredState[`${unitKey}-${qIdx}-0`] && answeredState[`${unitKey}-${qIdx}-1`];
+        card.classList.add(bothOk ? "is-correct" : "is-wrong");
+        expBox.classList.toggle("wrong-tone", !bothOk);
+        if (bothOk) {
+          const reward = getNextReward();
+          expBox.innerHTML = `<span class="emoji-badge">${reward.emoji}</span><span class="exp-label">${reward.msg}</span> ${q.exp}`;
+        } else {
+          expBox.innerHTML = `<span class="exp-label">مراجعة الإجابة الصحيحة:</span> ${q.exp}`;
+        }
+        expBox.classList.add("show");
+      }
+
+      updateScoreUI();
+    }
+
+    function showUnitAnswers(unitKey) {
+      const unit = quizData[unitKey];
+      unit.questions.forEach((q, qIdx) => {
+        if (!q.dual) {
+          if (!(`${unitKey}-${qIdx}` in answeredState)) {
+            selectMCQ(unitKey, qIdx, q.correct);
+          }
+        } else {
+          q.parts.forEach((p, pIdx) => {
+            if (!(`${unitKey}-${qIdx}-${pIdx}` in answeredState)) {
+              selectDualMCQ(unitKey, qIdx, pIdx, p.correct);
+            }
+          });
+        }
+      });
+    }
+
+    function resetUnit(unitKey) {
+      Object.keys(answeredState).forEach(k => {
+        if (k.startsWith(unitKey + "-")) delete answeredState[k];
+      });
+      renderUnit(unitKey);
+      updateScoreUI();
+    }
+
+    /* Render Worksheet Tab */
+    function renderWorksheet() {
+      const container = document.getElementById("worksheet");
+
+      const makeFillHtml = (groupKey, group) => `
+        <div class="sub-card">
+          <h3>${group.title}</h3>
+          <div class="word-bank">Word Bank: ( ${group.bank} )</div>
+          ${group.items.map((item, i) => `
+            <div class="blank-row">
+              <div class="blank-sentence">
+                <span>${item.before}</span>
+                <select class="blank-select" id="${groupKey}-${i}" onchange="checkBlank('${groupKey}', ${i})">
+                  <option value="">-- choose --</option>
+                  ${group.options.map(o => `<option value="${o}">${o}</option>`).join("")}
+                </select>
+                <span>${item.after}</span>
+              </div>
+              <div class="explanation-box" id="exp-${groupKey}-${i}">
+                <span class="exp-label">الشرح:</span> ${item.exp}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      const makeMatchHtml = (groupKey, group) => `
+        <div class="sub-card">
+          <h3>${group.title}</h3>
+          <div class="match-grid">
+            ${group.items.map((item, i) => `
+              <div class="match-row">
+                <div class="match-top">
+                  <span class="match-word">${item.word}</span>
+                  <select class="blank-select" id="${groupKey}-${i}" onchange="checkMatch('${groupKey}', ${i})">
+                    <option value="">-- match meaning --</option>
+                    ${group.choices.map(c => `<option value="${c}">${c}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="explanation-box" id="exp-${groupKey}-${i}">
+                  <span class="exp-label">المعنى:</span> ${item.exp}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = `
+        <div class="section-bar">
+          <div class="section-title">
+            <h2>English Worksheet</h2>
+            <p>Part 1: Fill in the Blanks &bull; Part 2: Matching &bull; Part 3: Reading</p>
+          </div>
+          <div class="btn-group">
+            <button class="action-btn btn-show" onclick="showWorksheetAnswers()">Show All Answers</button>
+            <button class="action-btn btn-reset" onclick="renderWorksheet()">Reset Worksheet</button>
+          </div>
+        </div>
+
+        ${makeFillHtml("fillA", worksheetData.fillA)}
+        ${makeFillHtml("fillB", worksheetData.fillB)}
+        ${makeMatchHtml("matchA", worksheetData.matchA)}
+        ${makeMatchHtml("matchB", worksheetData.matchB)}
+
+        <div class="reading-card">
+          <h4>Part 3: Reading — Faisal Takes the Doctor's Advice</h4>
+          <p>
+            Faisal is fifteen years old. Last year, he ate a lot of <span class="vocab-hl">junk food</span> and played video games for many hours every day. He felt tired, and he often had <span class="vocab-hl">headaches</span>. One day, his mother took him to the doctor. The doctor said, "You <span class="grammar-hl">should</span> eat more fruit and vegetables, and you <span class="grammar-hl">had better</span> stop drinking so much soda. You <span class="grammar-hl">ought to</span> sleep eight hours every night, too." Faisal took the doctor's advice. He <span class="grammar-hl">gave up</span> soda and <span class="grammar-hl">took up</span> football with his friends. Now he only plays video games for a few hours at the weekend. He feels much better and happier.
+          </p>
+          <div style="margin-bottom:12px;">
+            <button class="action-btn btn-show" onclick="toggleTranslation()">إظهار / إخفاء الترجمة العربية للقطعة</button>
+          </div>
+          <div class="translation-box" id="readingTranslation">
+            <strong>الترجمة:</strong> فيصل عمره خمسة عشر عاماً. في العام الماضي، كان يأكل الكثير من الوجبات السريعة ويلعب ألعاب الفيديو لساعات طويلة كل يوم. كان يشعر بالتعب وغالباً ما يصاب بالصداع. في يوم من الأيام، أخذته والدته إلى الطبيب. قال الطبيب: "يجب أن تأكل المزيد من الفاكهة والخضروات، ومن الأفضل أن تتوقف عن شرب الكثير من الصودا. ينبغي عليك أيضاً أن تنام ثماني ساعات كل ليلة." أخذ فيصل بنصيحة الطبيب؛ فتوقف عن شرب الصودا وبدأ ممارسة كرة القدم مع أصدقائه. الآن يلعب ألعاب الفيديو لبضع ساعات فقط في عطلة نهاية الأسبوع، وهو يشعر بتحسن وسعادة أكبر بكثير.
+          </div>
+          <div style="font-weight:800;color:#1e3a8a;direction:rtl;margin-top:12px;">أهم كلمات وتعبيرات القطعة:</div>
+          <div class="vocab-list">
+            <div class="vocab-item"><span class="vocab-en">junk food</span><span class="vocab-ar">طعام غير صحي</span></div>
+            <div class="vocab-item"><span class="vocab-en">headaches</span><span class="vocab-ar">صداع</span></div>
+            <div class="vocab-item"><span class="vocab-en">should / ought to</span><span class="vocab-ar">يجب / ينبغي (للنصيحة)</span></div>
+            <div class="vocab-item"><span class="vocab-en">had better</span><span class="vocab-ar">من الأفضل أن</span></div>
+            <div class="vocab-item"><span class="vocab-en">gave up</span><span class="vocab-ar">أقلع عن / توقف عن</span></div>
+            <div class="vocab-item"><span class="vocab-en">took up</span><span class="vocab-ar">بدأ ممارسة</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleTranslation() {
+      const box = document.getElementById("readingTranslation");
+      if (box) box.classList.toggle("show");
+    }
+
+    function checkBlank(groupKey, idx) {
+      const item = worksheetData[groupKey].items[idx];
+      const sel = document.getElementById(`${groupKey}-${idx}`);
+      const exp = document.getElementById(`exp-${groupKey}-${idx}`);
+      if (!sel.value) {
+        sel.classList.remove("correct", "wrong");
+        exp.classList.remove("show");
+        return;
+      }
+      const isOk = sel.value === item.answer;
+      sel.classList.toggle("correct", isOk);
+      sel.classList.toggle("wrong", !isOk);
+      exp.classList.toggle("wrong-tone", !isOk);
+      if (isOk) {
+        const reward = getNextReward();
+        exp.innerHTML = `<span class="emoji-badge">${reward.emoji}</span><span class="exp-label">${reward.msg}</span> ${item.exp}`;
+      } else {
+        exp.innerHTML = `<span class="exp-label">الإجابة الصحيحة (${item.answer}):</span> ${item.exp}`;
+      }
+      exp.classList.add("show");
+    }
+
+    function checkMatch(groupKey, idx) {
+      checkBlank(groupKey, idx);
+    }
+
+    function showWorksheetAnswers() {
+      ["fillA", "fillB", "matchA", "matchB"].forEach(groupKey => {
+        worksheetData[groupKey].items.forEach((item, idx) => {
+          const sel = document.getElementById(`${groupKey}-${idx}`);
+          sel.value = item.answer;
+          checkBlank(groupKey, idx);
+        });
+      });
+    }
+
+    function resetAllQuizzes() {
+      Object.keys(answeredState).forEach(k => delete answeredState[k]);
+      ["unit1", "unit2", "unit3", "unit4"].forEach(renderUnit);
+      renderWorksheet();
+      updateScoreUI();
+    }
+
+    /* Tab Switching Logic */
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    /* Initialize App */
+    resetAllQuizzes();
+  </script>
+</body>
+</html>
